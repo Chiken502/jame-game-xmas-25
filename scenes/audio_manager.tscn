@@ -1,0 +1,28 @@
+[gd_scene load_steps=8 format=3 uid="uid://4gwl74rpasx3"]
+
+[ext_resource type="Script" uid="uid://baq6vkdh0qsul" path="res://scenes/audio_manager.gd" id="1_aoitu"]
+[ext_resource type="AudioStream" uid="uid://bpxyrknijg1vt" path="res://audio/click-01.mp3" id="1_m6ggh"]
+[ext_resource type="AudioStream" uid="uid://cyi3ocod0n52l" path="res://audio/click-02.mp3" id="2_aoitu"]
+[ext_resource type="AudioStream" uid="uid://h3jfgx7d7ttv" path="res://audio/click-03.mp3" id="3_njtn3"]
+[ext_resource type="AudioStream" uid="uid://euvrcl3s42ps" path="res://audio/click-04.mp3" id="4_kq7b2"]
+[ext_resource type="AudioStream" uid="uid://cro5jvibxjso5" path="res://audio/5. The night of Christmas.wav" id="6_njtn3"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_02gw7"]
+streams_count = 4
+stream_0/stream = ExtResource("1_m6ggh")
+stream_1/stream = ExtResource("2_aoitu")
+stream_2/stream = ExtResource("3_njtn3")
+stream_3/stream = ExtResource("4_kq7b2")
+
+[node name="AudioManager" type="Node"]
+script = ExtResource("1_aoitu")
+
+[node name="clicks" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_02gw7")
+bus = &"Sound Effects"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_njtn3")
+volume_db = -6.0
+autoplay = true
+bus = &"Main Music"

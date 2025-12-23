@@ -1,0 +1,176 @@
+[gd_scene load_steps=16 format=3 uid="uid://dyywrauc5drjs"]
+
+[ext_resource type="Script" uid="uid://bo1ryig6gjycj" path="res://scenes/menu.gd" id="1_13sgg"]
+[ext_resource type="PackedScene" uid="uid://crb8m5b2n56ry" path="res://scenes/bg.tscn" id="1_con2f"]
+[ext_resource type="Texture2D" uid="uid://bj1liwbc7cl5f" path="res://art/walls.png" id="2_mhnvy"]
+[ext_resource type="Texture2D" uid="uid://cg020p8fbdjui" path="res://art/tree.png" id="3_4ytvr"]
+[ext_resource type="FontFile" uid="uid://dg1nhj4fvux4l" path="res://ThickThinPixel.ttf" id="4_v86rl"]
+[ext_resource type="Theme" uid="uid://b0dmegkaxkxw3" path="res://scenes/button.tres" id="5_13sgg"]
+[ext_resource type="Texture2D" uid="uid://boidhknh0vaud" path="res://art/light-bulb.png" id="6_i6lef"]
+[ext_resource type="Texture2D" uid="uid://daf6hrgbfdirm" path="res://art/Mouse-sheet.png" id="7_70i5f"]
+[ext_resource type="Shader" uid="uid://1acqyt5bhn1v" path="res://scenes/bulb.gdshader" id="7_i6lef"]
+
+[sub_resource type="Theme" id="Theme_i6lef"]
+default_font = ExtResource("4_v86rl")
+default_font_size = 32
+RichTextLabel/colors/font_outline_color = Color(0.113725, 0.168627, 0.32549, 1)
+RichTextLabel/constants/outline_size = 8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_70i5f"]
+shader = ExtResource("7_i6lef")
+shader_parameter/tolerance = 0.1
+shader_parameter/prev_color = Color(1, 0.945098, 0.909804, 1)
+shader_parameter/new_color = Color(1, 0.639216, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mj5lg"]
+shader = ExtResource("7_i6lef")
+shader_parameter/tolerance = 0.1
+shader_parameter/prev_color = Color(1, 0.945098, 0.909804, 1)
+shader_parameter/new_color = Color(0, 0.894118, 0.211765, 1)
+
+[sub_resource type="Animation" id="Animation_ufwb2"]
+resource_name = "Idle"
+length = 7.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.0003, 1.40468, 2.00327, 2.60983, 4.00653),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 14, 18, 15, 18, 0]
+}
+
+[sub_resource type="Animation" id="Animation_6cdou"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i42df"]
+_data = {
+&"Idle": SubResource("Animation_ufwb2"),
+&"RESET": SubResource("Animation_6cdou")
+}
+
+[node name="Menu" type="Node2D"]
+script = ExtResource("1_13sgg")
+
+[node name="Bg" parent="." instance=ExtResource("1_con2f")]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_mhnvy")
+centered = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+texture = ExtResource("3_4ytvr")
+centered = false
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 600.0
+offset_bottom = 600.0
+
+[node name="Label" type="RichTextLabel" parent="Control"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -193.5
+offset_top = 116.0
+offset_right = 193.5
+offset_bottom = 158.0
+grow_horizontal = 2
+theme = SubResource("Theme_i6lef")
+bbcode_enabled = true
+text = "[wave freq=5]Where Is Santa Mouse?[/wave]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -101.5
+offset_top = -9.0
+offset_right = 101.5
+offset_bottom = 189.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 25
+
+[node name="Button" type="Button" parent="Control/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme = ExtResource("5_13sgg")
+text = "Play Game"
+
+[node name="Button4" type="Button" parent="Control/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+tooltip_text = "The Light Bulbs Dont Point Directly At The 
+Mouse And The Marker Is 50%  Smaller"
+theme = ExtResource("5_13sgg")
+text = "Hard Mode"
+
+[node name="Button2" type="Button" parent="Control/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme = ExtResource("5_13sgg")
+text = "Tutorial"
+
+[node name="Button3" type="Button" parent="Control/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme = ExtResource("5_13sgg")
+text = "Credits"
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_70i5f")
+position = Vector2(484, 249)
+rotation = -1.42084
+texture = ExtResource("6_i6lef")
+
+[node name="Sprite2D4" type="Sprite2D" parent="."]
+position = Vector2(92, 273)
+rotation = 1.13816
+texture = ExtResource("6_i6lef")
+
+[node name="Sprite2D5" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_mj5lg")
+position = Vector2(290, 65)
+rotation = 3.02563
+texture = ExtResource("6_i6lef")
+
+[node name="Sprite2D6" type="Sprite2D" parent="."]
+position = Vector2(298, 225)
+texture = ExtResource("7_70i5f")
+hframes = 19
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D6"]
+libraries = {
+&"": SubResource("AnimationLibrary_i42df")
+}
+autoplay = "Idle"
+
+[connection signal="pressed" from="Control/VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/Button4" to="." method="_on_button_4_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/Button3" to="." method="_on_button_3_pressed"]

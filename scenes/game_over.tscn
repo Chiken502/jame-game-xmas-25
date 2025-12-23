@@ -1,0 +1,235 @@
+[gd_scene load_steps=12 format=3 uid="uid://54qs24dhy6si"]
+
+[ext_resource type="Script" uid="uid://d4a8ib532gd75" path="res://scenes/game_over.gd" id="1_xeevv"]
+[ext_resource type="FontFile" uid="uid://dg1nhj4fvux4l" path="res://ThickThinPixel.ttf" id="2_wqhvx"]
+[ext_resource type="Theme" uid="uid://b0dmegkaxkxw3" path="res://scenes/button.tres" id="3_tbwuq"]
+[ext_resource type="AudioStream" uid="uid://dl3lh7f40w7qh" path="res://audio/score-sound-01.mp3" id="4_irg28"]
+[ext_resource type="AudioStream" uid="uid://ba2s5tqx68ev" path="res://audio/score-sound-02.mp3" id="5_2jtsn"]
+[ext_resource type="AudioStream" uid="uid://cpt2r2h6olgxu" path="res://audio/score-sound-03.mp3" id="6_8bugq"]
+[ext_resource type="AudioStream" uid="uid://c4f8b386s40x5" path="res://audio/score-sound-04.mp3" id="7_wawo4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_tbwuq"]
+font = ExtResource("2_wqhvx")
+font_size = 48
+outline_size = 7
+outline_color = Color(0.113725, 0.168627, 0.32549, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wqhvx"]
+font = ExtResource("2_wqhvx")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_racf3"]
+font = ExtResource("2_wqhvx")
+font_size = 32
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_56v3a"]
+random_volume_offset_db = 2.0
+streams_count = 3
+stream_0/stream = ExtResource("4_irg28")
+stream_1/stream = ExtResource("5_2jtsn")
+stream_2/stream = ExtResource("6_8bugq")
+
+[node name="Game Over" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_xeevv")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.262745, 0, 0.403922, 1)
+
+[node name="Title" type="Label" parent="."]
+visibility_layer = 4
+z_index = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -133.5
+offset_top = 30.0
+offset_right = 133.5
+offset_bottom = 75.0
+grow_horizontal = 2
+text = "Game Over"
+label_settings = SubResource("LabelSettings_tbwuq")
+
+[node name="Reason" type="Label" parent="Title"]
+visibility_layer = 4
+z_index = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -91.5
+offset_top = -30.0
+offset_right = 92.5
+offset_bottom = 45.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Out Of Time"
+label_settings = SubResource("LabelSettings_wqhvx")
+vertical_alignment = 2
+
+[node name="div" type="ColorRect" parent="."]
+visibility_layer = 4
+z_index = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.5
+offset_top = -162.0
+offset_right = 210.5
+offset_bottom = -158.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+visibility_layer = 4
+z_index = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -134.0
+offset_right = 191.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="Lights" type="Label" parent="VBoxContainer"]
+visibility_layer = 4
+z_index = 1
+layout_mode = 2
+text = "Light Bulbs"
+label_settings = SubResource("LabelSettings_racf3")
+
+[node name="Mice" type="Label" parent="VBoxContainer"]
+visibility_layer = 4
+z_index = 1
+layout_mode = 2
+text = "Num of Mice"
+label_settings = SubResource("LabelSettings_racf3")
+
+[node name="Time" type="Label" parent="VBoxContainer"]
+visibility_layer = 4
+z_index = 1
+layout_mode = 2
+text = "Time Mult"
+label_settings = SubResource("LabelSettings_racf3")
+
+[node name="Control" type="Control" parent="VBoxContainer"]
+visibility_layer = 4
+z_index = 1
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+
+[node name="div" type="ColorRect" parent="VBoxContainer"]
+visibility_layer = 4
+z_index = 1
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="VBoxContainer"]
+visibility_layer = 4
+z_index = 1
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+
+[node name="Total" type="Label" parent="VBoxContainer"]
+visibility_layer = 4
+z_index = 1
+layout_mode = 2
+text = "Total                              "
+label_settings = SubResource("LabelSettings_racf3")
+
+[node name="div2" type="ColorRect" parent="."]
+visibility_layer = 4
+z_index = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.5
+offset_top = 81.0
+offset_right = 210.5
+offset_bottom = 85.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Buttons" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -208.0
+offset_top = -132.0
+offset_right = 208.0
+offset_bottom = -79.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 27
+alignment = 1
+
+[node name="Play" type="Button" parent="Buttons"]
+custom_minimum_size = Vector2(149, 0)
+layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("3_tbwuq")
+disabled = true
+text = "Play Again"
+
+[node name="Credits" type="Button" parent="Buttons"]
+custom_minimum_size = Vector2(149, 0)
+layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("3_tbwuq")
+disabled = true
+text = "Credits"
+
+[node name="Menu" type="Button" parent="Buttons"]
+custom_minimum_size = Vector2(149, 0)
+layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("3_tbwuq")
+disabled = true
+text = "Back To Menu"
+
+[node name="audio" type="Node" parent="."]
+
+[node name="little score" type="AudioStreamPlayer2D" parent="audio"]
+stream = SubResource("AudioStreamRandomizer_56v3a")
+volume_db = 16.0
+bus = &"Sound Effects"
+
+[node name="big score" type="AudioStreamPlayer2D" parent="audio"]
+stream = ExtResource("7_wawo4")
+volume_db = 5.0
+bus = &"Sound Effects"
+
+[connection signal="pressed" from="Buttons/Play" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Buttons/Credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="Buttons/Menu" to="." method="_on_menu_pressed"]

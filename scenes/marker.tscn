@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3 uid="uid://d0t3pcj5yrt8t"]
+
+[ext_resource type="Texture2D" uid="uid://dnx0lk3wrygkl" path="res://art/ring-no-shadow.png" id="1_hy4mp"]
+[ext_resource type="Script" uid="uid://b88yop5efplvu" path="res://scenes/marker.gd" id="1_plg8q"]
+[ext_resource type="Texture2D" uid="uid://mu3md7i1iylv" path="res://art/Particle.png" id="3_ukjwh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hy4mp"]
+radius = 45.0111
+
+[sub_resource type="Gradient" id="Gradient_ukjwh"]
+offsets = PackedFloat32Array(0, 0.593333, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="Marker" type="Area2D"]
+scale = Vector2(1.2, 1.2)
+script = ExtResource("1_plg8q")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visibility_layer = 2
+position = Vector2(0, 2)
+texture = ExtResource("1_hy4mp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("CircleShape2D_hy4mp")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 20
+texture = ExtResource("3_ukjwh")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+randomness = 0.2
+lifetime_randomness = 0.17
+emission_shape = 1
+emission_sphere_radius = 45.0
+direction = Vector2(0, 1)
+spread = 180.0
+gravity = Vector2(0, 98)
+initial_velocity_min = 10.0
+initial_velocity_max = 18.0
+angle_max = 36.0
+scale_amount_min = 0.2
+scale_amount_max = 0.4
+color_ramp = SubResource("Gradient_ukjwh")

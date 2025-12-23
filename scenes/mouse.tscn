@@ -1,0 +1,110 @@
+[gd_scene load_steps=15 format=3 uid="uid://hhpr6doc07m4"]
+
+[ext_resource type="Texture2D" uid="uid://daf6hrgbfdirm" path="res://art/Mouse-sheet.png" id="1_5v7j2"]
+[ext_resource type="Script" uid="uid://ce0pwbtcu7n1a" path="res://scenes/mouse.gd" id="1_ouscy"]
+
+[sub_resource type="Animation" id="Animation_ouscy"]
+resource_name = "pop_up"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 14]
+}
+
+[sub_resource type="Animation" id="Animation_xa71f"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_iog6k"]
+resource_name = "idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [15, 18]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dexx5"]
+_data = {
+&"RESET": SubResource("Animation_xa71f"),
+&"idle": SubResource("Animation_iog6k"),
+&"pop_up": SubResource("Animation_ouscy")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5v7j2"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xa71f"]
+animation = &"pop_up"
+play_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ouscy"]
+animation = &"pop_up"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xa71f"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_iog6k"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dexx5"]
+advance_mode = 2
+advance_condition = &"clearing"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_j7mu1"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_dexx5"]
+states/Start/position = Vector2(192, 93)
+states/idle/node = SubResource("AnimationNodeAnimation_5v7j2")
+states/idle/position = Vector2(514, 70)
+states/pop_up/node = SubResource("AnimationNodeAnimation_ouscy")
+states/pop_up/position = Vector2(327, 99)
+"states/pop_up 2/node" = SubResource("AnimationNodeAnimation_xa71f")
+"states/pop_up 2/position" = Vector2(694, 110)
+transitions = ["Start", "pop_up", SubResource("AnimationNodeStateMachineTransition_xa71f"), "pop_up", "idle", SubResource("AnimationNodeStateMachineTransition_iog6k"), "idle", "pop_up 2", SubResource("AnimationNodeStateMachineTransition_dexx5"), "pop_up 2", "End", SubResource("AnimationNodeStateMachineTransition_j7mu1")]
+
+[node name="Mouse" type="Node2D"]
+script = ExtResource("1_ouscy")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_5v7j2")
+hframes = 19
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_dexx5")
+}
+autoplay = "pop_up"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+tree_root = SubResource("AnimationNodeStateMachine_dexx5")
+anim_player = NodePath("../AnimationPlayer")
+parameters/conditions/clearing = false

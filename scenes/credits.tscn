@@ -1,0 +1,362 @@
+[gd_scene load_steps=18 format=3 uid="uid://c21nu0gcwbrey"]
+
+[ext_resource type="PackedScene" uid="uid://crb8m5b2n56ry" path="res://scenes/bg.tscn" id="1_0bpdh"]
+[ext_resource type="Script" uid="uid://b5dlq0vpygaix" path="res://scenes/credits.gd" id="1_8gwij"]
+[ext_resource type="FontFile" uid="uid://dg1nhj4fvux4l" path="res://ThickThinPixel.ttf" id="2_2ckv8"]
+[ext_resource type="Texture2D" uid="uid://bn3767kf0u6r0" path="res://art/Icon.png" id="3_0ctdu"]
+[ext_resource type="Theme" uid="uid://b0dmegkaxkxw3" path="res://scenes/button.tres" id="3_2fbfq"]
+[ext_resource type="Texture2D" uid="uid://diw2036bgni55" path="res://art/bell.png" id="6_ooihk"]
+[ext_resource type="Shader" uid="uid://1acqyt5bhn1v" path="res://scenes/bulb.gdshader" id="7_7lgdl"]
+[ext_resource type="Texture2D" uid="uid://boidhknh0vaud" path="res://art/light-bulb.png" id="7_ih6pn"]
+[ext_resource type="Texture2D" uid="uid://cotpy7lp0dnxp" path="res://art/ring-with-shadow.png" id="8_7lgdl"]
+[ext_resource type="Texture2D" uid="uid://daf6hrgbfdirm" path="res://art/Mouse-sheet.png" id="9_ih6pn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2ckv8"]
+font = ExtResource("2_2ckv8")
+outline_size = 8
+outline_color = Color(0.113725, 0.168627, 0.32549, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2fbfq"]
+font = ExtResource("2_2ckv8")
+outline_size = 8
+outline_color = Color(0.113725, 0.168627, 0.32549, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c6kru"]
+shader = ExtResource("7_7lgdl")
+shader_parameter/tolerance = 0.1
+shader_parameter/prev_color = Color(1, 0.945098, 0.909804, 1)
+shader_parameter/new_color = Color(1, 0.92549, 0.152941, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qbfqv"]
+shader = ExtResource("7_7lgdl")
+shader_parameter/tolerance = 0.1
+shader_parameter/prev_color = Color(1, 0.945098, 0.909804, 1)
+shader_parameter/new_color = Color(1, 0.639216, 0, 1)
+
+[sub_resource type="Animation" id="Animation_7lgdl"]
+resource_name = "animation"
+length = 3.0
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D/Sprite2D2:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.997592, 1, 1.49759, 1.99759, 2, 2.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.390791, 0.390954, -0.390791, -0.390954, 0.390954, -0.390954, -0.390791, 0.390954, -0.390954]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D/Sprite2D3:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.997592, 1, 1.49759, 1.99759, 2, 2.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.390954, -0.390954, 0.390954, 0.390954, -0.390954, 0.390954, 0.390954, -0.390954, 0.390954]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Node2D/Sprite2D8:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.2, 1.6, 2.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 15, 18, 15, 0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Node2D/Sprite2D7:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 3.14159]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Node2D/Sprite2D6:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.686358, 0.686358), Vector2(1, 1), Vector2(0.68, 0.68)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Node2D/Sprite2D4:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1.4, 1.8, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.686358, 0.686358), Vector2(1, 1), Vector2(0.686, 0.686)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Node2D/Sprite2D5:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(2.2, 2.6, 2.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.686358, 0.686358), Vector2(1, 1), Vector2(0.68, 0.68)]
+}
+
+[sub_resource type="Animation" id="Animation_c6kru"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D/Sprite2D2:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.390791]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D/Sprite2D3:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.390954]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Node2D/Sprite2D8:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [17]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Node2D/Sprite2D7:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Node2D/Sprite2D6:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.686358, 0.686358)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Node2D/Sprite2D4:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.686358, 0.686358)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Node2D/Sprite2D5:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.686358, 0.686358)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qbfqv"]
+_data = {
+&"RESET": SubResource("Animation_c6kru"),
+&"animation": SubResource("Animation_7lgdl")
+}
+
+[node name="Credits" type="Node2D"]
+script = ExtResource("1_8gwij")
+
+[node name="Bg" parent="." instance=ExtResource("1_0bpdh")]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 600.0
+offset_bottom = 600.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -189.0
+offset_right = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="spacer" type="Control" parent="Control/VBoxContainer"]
+custom_minimum_size = Vector2(0, 33)
+layout_mode = 2
+
+[node name="Label" type="RichTextLabel" parent="Control/VBoxContainer"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.113725, 0.168627, 0.32549, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/normal_font = ExtResource("2_2ckv8")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "[wave]Credits"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="spacer2" type="Control" parent="Control/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="Control/VBoxContainer"]
+layout_mode = 2
+text = "Made for the Jame Gam Christmas Edition 2025"
+label_settings = SubResource("LabelSettings_2ckv8")
+horizontal_alignment = 1
+
+[node name="spacer3" type="Control" parent="Control/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="Control/VBoxContainer"]
+layout_mode = 2
+text = "Programing Done By: Chicken502
+
+Art Made By: Chicken502
+
+Font By: Ajay Karat | Devil's Work.shop
+www.devilswork.shop
+
+Sound Effects Made By: Chicken502 and His Brother
+
+Music By: Void1 Gaming
+"
+label_settings = SubResource("LabelSettings_2fbfq")
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Control"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -80.5
+offset_top = -147.0
+offset_right = 80.5
+offset_bottom = -107.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("3_2fbfq")
+text = "Back To Menu"
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D"]
+modulate = Color(1, 1, 1, 0.172549)
+position = Vector2(4.76837e-07, 559.444)
+scale = Vector2(0.157692, 0.157692)
+texture = ExtResource("3_0ctdu")
+centered = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="Node2D"]
+position = Vector2(49, 244)
+rotation = -0.390791
+scale = Vector2(0.686358, 0.686358)
+texture = ExtResource("6_ooihk")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Node2D"]
+position = Vector2(507, 440)
+rotation = 0.390954
+scale = Vector2(0.686358, 0.686358)
+texture = ExtResource("6_ooihk")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Node2D"]
+material = SubResource("ShaderMaterial_c6kru")
+position = Vector2(556, 313)
+rotation = -0.91043
+scale = Vector2(0.686358, 0.686358)
+texture = ExtResource("7_ih6pn")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Node2D"]
+position = Vector2(91, 419)
+rotation = 0.709966
+scale = Vector2(0.686358, 0.686358)
+texture = ExtResource("7_ih6pn")
+
+[node name="Sprite2D6" type="Sprite2D" parent="Node2D"]
+material = SubResource("ShaderMaterial_qbfqv")
+position = Vector2(77, 136)
+rotation = 3.30297
+scale = Vector2(0.686358, 0.686358)
+texture = ExtResource("7_ih6pn")
+
+[node name="Sprite2D7" type="Sprite2D" parent="Node2D"]
+position = Vector2(525, 103)
+texture = ExtResource("8_7lgdl")
+offset = Vector2(0, 3)
+
+[node name="Sprite2D8" type="Sprite2D" parent="Node2D"]
+position = Vector2(533, 231)
+rotation = 0.309433
+texture = ExtResource("9_ih6pn")
+hframes = 19
+frame = 17
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_qbfqv")
+}
+autoplay = "animation"
+
+[connection signal="pressed" from="Control/Button" to="." method="_on_button_pressed"]

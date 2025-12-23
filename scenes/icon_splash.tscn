@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://bw6q0gsso2r2w"]
+
+[ext_resource type="PackedScene" uid="uid://dyjk8bkm4dx4f" path="res://scenes/splash_screen.tscn" id="1_836fw"]
+
+[node name="Icon Splash" instance=ExtResource("1_836fw")]
+
+[node name="icon" parent="." index="2"]
+offset_left = -130.0
+offset_top = -130.0
+offset_right = 130.0
+offset_bottom = 130.0
+
+[node name="Timer" parent="." index="3"]
+wait_time = 3.0

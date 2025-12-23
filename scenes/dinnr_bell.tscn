@@ -1,0 +1,92 @@
+[gd_scene load_steps=9 format=3 uid="uid://dftswsgpxu1te"]
+
+[ext_resource type="Script" uid="uid://douhu58qld6ms" path="res://scenes/dinnr_bell.gd" id="1_b6t0t"]
+[ext_resource type="Texture2D" uid="uid://diw2036bgni55" path="res://art/bell.png" id="1_dxc2e"]
+[ext_resource type="FontFile" uid="uid://dg1nhj4fvux4l" path="res://ThickThinPixel.ttf" id="2_b6t0t"]
+[ext_resource type="AudioStream" uid="uid://cdb0cmtn74oed" path="res://audio/bell-sound.mp3" id="4_w7amo"]
+
+[sub_resource type="Animation" id="Animation_b6t0t"]
+resource_name = "ring"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.199529, 0.598586, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.575494, -0.575959, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Bell-sound:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.133333),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_w7amo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8y0b1"]
+_data = {
+&"RESET": SubResource("Animation_w7amo"),
+&"ring": SubResource("Animation_b6t0t")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_w7amo"]
+font = ExtResource("2_b6t0t")
+font_size = 32
+outline_size = 7
+outline_color = Color(0.113725, 0.168627, 0.32549, 1)
+
+[node name="Dinnr Bell" type="Area2D"]
+script = ExtResource("1_b6t0t")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+position = Vector2(-4, -1)
+polygon = PackedVector2Array(-2, -44.2, -2, -42.3, -11.2, -34, -12.5, -34, -14, -30.9, -14, -24.3, -21.2, -18, -22.5, -18, -25.5, -11, -26.8, -11, -29.8, 9, -31, 9, -31, 20.1, -29, 22.1, -29, 24.2, -21.1, 31, -8.2, 31, 0.900002, 39, 7, 39, 17, 31.3, 31.6, 30, 34.3, 30, 40.4, 21, 42.3, 21, 40, 6.3, 40, 1.2, 34, -13.9, 34, -16.2, 21.1, -27, 19.8, -27, 19, -30.8, 19, -33.2, 10, -41.3, 10, -42.9)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-4, -1)
+texture = ExtResource("1_dxc2e")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_8y0b1")
+}
+
+[node name="Label" type="Label" parent="."]
+offset_left = -88.0
+offset_top = -17.0
+offset_right = 88.0
+offset_bottom = 13.0
+text = "Dinner Bell"
+label_settings = SubResource("LabelSettings_w7amo")
+
+[node name="Bell-sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_w7amo")
+volume_db = -11.0
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

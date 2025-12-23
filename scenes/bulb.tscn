@@ -1,0 +1,77 @@
+[gd_scene load_steps=11 format=3 uid="uid://3805lmlg46w"]
+
+[ext_resource type="Texture2D" uid="uid://boidhknh0vaud" path="res://art/light-bulb.png" id="1_3cwsx"]
+[ext_resource type="Script" uid="uid://0yjd5hxlems2" path="res://scenes/bulb.gd" id="1_y3gtc"]
+[ext_resource type="Texture2D" uid="uid://mu3md7i1iylv" path="res://art/Particle.png" id="3_t50ky"]
+[ext_resource type="AudioStream" uid="uid://dqcsxsa8yj2u5" path="res://audio/bulb-tinkle-01.mp3" id="4_y5wfw"]
+[ext_resource type="AudioStream" uid="uid://sqq8xxvdcw47" path="res://audio/bulb-tinkle-02.mp3" id="5_2u2px"]
+[ext_resource type="AudioStream" uid="uid://cwyiwaipwgtev" path="res://audio/bulb-tinkle-03.mp3" id="6_mm6qf"]
+
+[sub_resource type="Shader" id="Shader_t50ky"]
+code = "shader_type canvas_item;
+
+uniform float tolerance: hint_range(0.0, 1.0, 0.01) = 0.1;
+uniform vec4 prev_color: source_color = vec4(1.0);
+uniform vec4 new_color: source_color = vec4(0.0, 0.0, 0.0, 1.0);
+
+void fragment() {
+    vec4 color = texture(TEXTURE, UV);
+    vec4 initial_color = color;
+
+	float color_distance = distance(prev_color, color);
+
+    if (color_distance <= tolerance) {
+		color = mix(new_color, color, color_distance);
+		color.a = initial_color.a;
+    }
+
+    COLOR = color;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fo3k2"]
+shader = SubResource("Shader_t50ky")
+shader_parameter/tolerance = 0.1
+shader_parameter/prev_color = Color(1, 0.945098, 0.909804, 1)
+shader_parameter/new_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_t50ky"]
+offsets = PackedFloat32Array(0, 0.426667, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_c3gbd"]
+streams_count = 3
+stream_0/stream = ExtResource("4_y5wfw")
+stream_1/stream = ExtResource("5_2u2px")
+stream_2/stream = ExtResource("6_mm6qf")
+
+[node name="Bulb" type="Node2D"]
+script = ExtResource("1_y3gtc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0.960784, 1, 1)
+material = SubResource("ShaderMaterial_fo3k2")
+position = Vector2(0, 14)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("1_3cwsx")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 10
+texture = ExtResource("3_t50ky")
+one_shot = true
+explosiveness = 1.0
+randomness = 0.28
+lifetime_randomness = 0.38
+emission_shape = 1
+emission_sphere_radius = 34.62
+direction = Vector2(0, 1)
+spread = 180.0
+gravity = Vector2(0, 26)
+initial_velocity_min = 10.0
+initial_velocity_max = 18.0
+angle_max = 34.0
+scale_amount_min = 0.2
+color_ramp = SubResource("Gradient_t50ky")
+
+[node name="tinkle" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_c3gbd")
